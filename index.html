@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL HAMD Matrimony</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+  <style>
+    /* Membership Plans */
+#plans {
+  padding: 80px 20px;
+  background: #fff;
+}
+
+#plans h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #222;
+}
+
+#plans h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #c49a4d;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Plans Grid */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Plan Card */
+.plan-card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 154, 77, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(196, 154, 77, 0.25);
+  border-color: #c49a4d;
+}
+
+/* Headings */
+.plan-card h3,
+.plan-card h4 {
+  color: #c49a4d;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.plan-card h3 {
+  font-size: 1.6rem;
+}
+
+.plan-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Bullet Points */
+.plan-card ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 15px 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.plan-card ul li {
+  margin: 8px 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Buttons */
+.plan-card .btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c49a4d, #b38c44);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.plan-card .btn-primary:hover {
+  background: linear-gradient(135deg, #b38c44, #a07839);
+  transform: translateY(-2px);
+}
+
+/* Highlight Premium */
+.plans-grid .plan-card:nth-child(2) {
+  border: 2px solid #c49a4d;
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .plan-card {
+    padding: 25px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plan-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .plan-card h4 {
+    font-size: 1rem;
+  }
+
+  .plan-card ul li {
+    font-size: 0.95rem;
+  }
+
+  .plan-card .btn-primary {
+    padding: 10px 20px;
+  }
+
+  .plans-grid {
+    gap: 20px;
+  }
+}
+/* Explore More Button */
+.btn-explore {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c49a4d, #b38c44);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-explore:hover {
+  background: linear-gradient(135deg, #b38c44, #a07839);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(196, 154, 77, 0.3);
+}
+
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="#hero" class="logo">
+      <img src="assets/img/al hamd2.png" alt="AL HAMD Matrimony Logo">
+    </a>
+
+    <nav id="menu">
+      <button id="nav-close" aria-label="Close Menu"><i class="fas fa-x"></i></button>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <!-- <li><a href="#plans">Plans</a></li> -->
+        <li><a href="contact.html">Contact</a></li>
+        <!-- Mobile "Register Now" -->
+        <li><a href="https://forms.gle/o87XAojTFEdaW6HfA" target="_blank" class="btn-register">Register Now</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Desktop "Register Now" -->
+      <!-- <a href="https://forms.gle/o87XAojTFEdaW6HfA" target="_blank" class="btn-register desktop-only">Register Now</a> -->
+      <button id="nav-toggle" aria-label="Open Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+
+<!-- Hero -->
+<section id="hero" class="scroll-animate scroll-fade">
+  <div class="hero-content scroll-animate scroll-up">
+    <h2>Where Nikah Begins with <span class="highlight">AL HAMD</span></h2>
+    <p>Personalised, faith-based matchmaking — face-to-face support and community-based connections.</p>
+    <a href="contact.html" class="btn-primary scroll-animate scroll-up">Get Started</a>
+  </div>
+</section>
+
+<!-- About Us -->
+<section id="about" class="section bg-light scroll-animate scroll-left">
+  <div class="container about-grid scroll-stagger">
+    
+    <!-- Image -->
+    <div class="about-img scroll-animate scroll-right">
+      <img src="assets/img/alhamd_logo-removebg-preview.png" alt="About AL HAMD Matrimony">
+    </div>
+
+    <!-- Text -->
+    <div class="about-text scroll-animate scroll-left">
+      <h2 class="highlight">About Us</h2>
+      <p>
+        Established on <strong>10th August 2025</strong>, <strong>AL HAMD Matrimony</strong> 
+        is dedicated to helping Muslims find their ideal partners through a faith-based, 
+        ethical, and family-oriented approach.
+      </p>
+      <p>
+        Located at <em>#205, 2nd Floor, Business Park Building, Bejai, Mangalore</em>, 
+        we ensure dignity, trust, and professionalism in every match.
+      </p>
+
+      <!-- Features -->
+      <div class="about-icons scroll-stagger">
+        <div class="about-feature scroll-animate scroll-up">
+          <i class="fas fa-mosque"></i><span>Faith-based Matchmaking</span>
+        </div>
+        <div class="about-feature scroll-animate scroll-up">
+          <i class="fas fa-shield-alt"></i><span>Trusted & Secure</span>
+        </div>
+        <div class="about-feature scroll-animate scroll-up">
+          <i class="fas fa-users"></i><span>Community-focused</span>
+        </div>
+      </div>
+
+      <!-- Explore More Button -->
+     <a href="aboutus.html" class="btn-explore">Explore More</a>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Why Choose Us -->
+<section id="why" class="section scroll-animate scroll-fade">
+  <div class="container text-center scroll-stagger">
+    <h2 class="highlight scroll-animate scroll-up">Why Choose Us</h2>
+    <div class="grid-3">
+      <div class="card scroll-animate scroll-up"><i class="fas fa-heart"></i><h3>Ethical & Faithful</h3></div>
+      <div class="card scroll-animate scroll-up"><i class="fas fa-user-shield"></i><h3>Privacy Assured</h3></div>
+      <div class="card scroll-animate scroll-up"><i class="fas fa-handshake"></i><h3>Personal Support</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section bg-light scroll-animate scroll-fade">
+  <div class="container text-center scroll-stagger">
+    <h2 class="highlight scroll-animate scroll-up">Our Services</h2>
+    <div class="grid-4">
+      <div class="card scroll-animate scroll-up">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Matchmaking Service</h3>
+        <p>Curated matches based on values, compatibility and family preferences.</p>
+      </div>
+      <div class="card scroll-animate scroll-up">
+        <i class="fas fa-star"></i>
+        <h3>Premium Listings</h3>
+        <p>Priority suggestions and highlighted profiles for faster outcomes.</p>
+      </div>
+      <div class="card scroll-animate scroll-up">
+        <i class="fas fa-comments"></i>
+        <h3>Counseling & Guidance</h3>
+        <p>Matrimonial counseling, etiquette and family facilitation.</p>
+      </div>
+      <div class="card scroll-animate scroll-up">
+        <i class="fas fa-ring"></i>
+        <h3>Wedding Consultation</h3>
+        <p>Seasonal and personalized wedding advisory services.</p>
+      </div>
+      <div class="card scroll-animate scroll-up">
+        <i class="fas fa-user-graduate"></i>
+        <h3>Pre-Marriage Counselling</h3>
+        <p>Professional guidance to build strong understanding before marriage. Free if required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Membership Plans -->
+<section id="plans" class="section">
+  <div class="container text-center">
+    <h2 class="highlight">Membership Plans</h2>
+    <div class="plans-grid">
+      
+      <!-- Standard Plan -->
+      <div class="plan-card">
+        <h3>Standard</h3>
+        <h4>Nikah Connect</h4>
+        <ul>
+          <li>Curated matches</li>
+          <li>Basic support</li>
+          <li>Privacy assured</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Standard%20Plan%20(Nikah%20Connect)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Standard
+        </a>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="plan-card">
+        <h3>Premium</h3>
+        <h4>Blessed Match</h4>
+        <ul>
+          <li>Priority matchmaking</li>
+          <li>Dedicated coordinator</li>
+          <li>Highlighted listing</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Premium%20Plan%20(Blessed%20Match)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Premium
+        </a>
+      </div>
+
+      <!-- Elite Plan -->
+      <div class="plan-card">
+        <h3>Elite</h3>
+        <h4>Barakah Elite</h4>
+        <ul>
+          <li>Bespoke concierge search</li>
+          <li>Hand-held meetings</li>
+          <li>Discreet introductions</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Elite%20Plan%20(Barakah%20Elite)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Elite
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section bg-light scroll-animate scroll-fade">
+  <div class="container text-center scroll-stagger">
+    <h2 class="highlight scroll-animate scroll-up">Get in Touch</h2>
+    <p class="scroll-animate scroll-up">We’re here to help you find your perfect match.</p>
+
+    <div class="contact-info scroll-stagger">
+      <p class="scroll-animate scroll-up"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917760108555" target="_blank">+91 77601 08555</a></p>
+      <p class="scroll-animate scroll-up"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917349128555" target="_blank">+91 73491 28555</a></p>
+    </div>
+
+    <form id="contactForm" class="contact-form scroll-animate scroll-up">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn-primary scroll-animate scroll-up">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    
+    <!-- About -->
+    <div class="footer-about">
+      <h3>AL HAMD Matrimony</h3>
+      <p>Helping Muslims find their ideal partners with dignity, trust, and professionalism. A faith-based, ethical, and community-focused matrimonial service.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+        <li><a href="aboutus.html"><i class="fas fa-angle-right"></i> About</a></li>
+        <li><a href="service.html"><i class="fas fa-angle-right"></i> Services</a></li>
+        <!-- <li><a href="#plans"><i class="fas fa-angle-right"></i> Plans</a></li> -->
+        <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact" id="contact">
+      <h3>Contact Us</h3>
+      <p><i class="fas fa-map-marker-alt"></i> #205, 2nd Floor, Business Park Building, Bejai, Mangalore</p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+917760108555">+91 77601 08555</a> | 
+        <a href="https://wa.me/917760108555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+917349128555">+91 73491 28555</a> | 
+        <a href="https://wa.me/917349128555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:alhamdmatrimony@gmail.com">alhamdmatrimony@gmail.com</a></p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/alhamdmatrimony" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/alhamd_matrimony" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 AL HAMD Matrimony. All Rights Reserved.</p>
+    <p class="designed-by">Designed & Developed by <a href="https://geekbudsdesigns.com" target="_blank">GeekbudsDesigns.com</a></p>
+  </div>
+</footer>
+
+
+
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/917760108555" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+<script>
+const navToggle = document.getElementById('nav-toggle');
+const navClose = document.getElementById('nav-close');
+const nav = document.querySelector('nav');
+
+/* Open menu on hamburger click */
+navToggle.addEventListener('click', () => {
+  nav.classList.add('active');
+});
+
+/* Close menu on X click */
+navClose.addEventListener('click', () => {
+  nav.classList.remove('active');
+});
+
+  // Handle form submission
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default form submission
+
+    // Get values from form
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    // Construct WhatsApp message
+    const whatsappMessage = `Hello! My name is ${name}. My email is ${email}. Message: ${message}`;
+
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+    // WhatsApp first number
+    const whatsappNumber = "917760108555";
+
+    // Open WhatsApp with prefilled message
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+  });
+
+// Select all elements with scroll animation
+const scrollElements = document.querySelectorAll('.scroll-animate, .scroll-left, .scroll-right, .scroll-fade, .scroll-stagger');
+
+const elementInView = (el, offset = 0) => {
+  const elementTop = el.getBoundingClientRect().top;
+  return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+};
+
+const displayScrollElement = (element) => {
+  element.classList.add('show');
+};
+
+const handleScrollAnimation = () => {
+  scrollElements.forEach(el => {
+    if(elementInView(el, 100)) displayScrollElement(el);
+  });
+};
+
+window.addEventListener('scroll', handleScrollAnimation);
+window.addEventListener('load', handleScrollAnimation);
+
+
+</script>
+</body>
+</html>

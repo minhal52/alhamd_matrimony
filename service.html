@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL HAMD Matrimony</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+  <style>
+/* Navbar Links */
+nav ul li a {
+  font-weight: 600;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background: linear-gradient(45deg, #b29442, #c49a4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hamburger and Close Icons */
+#nav-toggle, #nav-close {
+  color: #333;
+  transition: transform 0.3s, color 0.3s;
+}
+
+#nav-toggle:hover, #nav-close:hover {
+  transform: scale(1.2);
+  color: #b29442;
+}
+
+/* Register Now Button */
+.btn-register {
+  background: linear-gradient(45deg, #b29442, #c49a4d);
+  color: #fff !important;
+}
+
+.btn-register:hover {
+  background: linear-gradient(45deg, #a38335, #b29442);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Footer Links & Icons */
+.footer-container h3 {
+  color: #b29442;
+}
+
+.footer-links a, .footer-contact a {
+  color: #ccc;
+  transition: 0.3s;
+}
+
+.footer-links a:hover, .footer-contact a:hover {
+  color: #b29442;
+}
+
+.footer-links i, .footer-contact i {
+  color: #b29442;
+}
+
+.social-icons a.facebook { background: #3b5998; }
+.social-icons a.instagram { background: #e4405f; }
+
+.social-icons a:hover {
+  transform: translateY(-5px);
+  opacity: 0.9;
+  filter: brightness(1.1);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Services Section */
+#services {
+  background: #f9f9f9;
+  padding: 80px 20px;
+}
+
+#services h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #222;
+  position: relative;
+  display: inline-block;
+}
+
+/* Golden underline */
+#services h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #c49a4d;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Service Card */
+#services .card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(196, 154, 77, 0.2);
+}
+
+#services .card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-color: #c49a4d;
+}
+
+/* Icons */
+#services .card i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #b29442, #c49a4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.3s ease;
+}
+
+#services .card:hover i {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Headings */
+#services .card h3 {
+  font-size: 1.3rem;
+  color: #c49a4d;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Text */
+#services .card p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Membership Plans Grid */
+#plans {
+  padding: 80px 20px;
+  background: #fff;
+}
+
+#plans h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Golden underline for Membership Plans */
+#plans h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #c49a4d;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+#plans .grid-3 {
+  margin-top: 30px;
+}
+
+/* Card Styling */
+.card.plan {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 154, 77, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover Effect */
+.card.plan:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(196, 154, 77, 0.25);
+  border-color: #c49a4d;
+}
+
+/* Headings inside cards */
+.card.plan h3,
+.card.plan h4 {
+  color: #c49a4d;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.card.plan h3 {
+  font-size: 1.6rem;
+}
+
+.card.plan h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Bullet Points */
+.plan ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 15px 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.plan ul li {
+  margin: 8px 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Buttons in Membership Cards */
+.card.plan .btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c49a4d, #b38c44);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.card.plan .btn-primary:hover {
+  background: linear-gradient(135deg, #b38c44, #a07839);
+  transform: translateY(-2px);
+}
+
+/* Highlight Premium Plan (middle) */
+.card.plan:nth-child(2) {
+  border: 2px solid #c49a4d;
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+/* Scroll Animation Fix */
+.scroll-animate,
+.scroll-left,
+.scroll-right,
+.scroll-fade,
+.scroll-stagger {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.scroll-animate.show,
+.scroll-left.show,
+.scroll-right.show,
+.scroll-fade.show,
+.scroll-stagger.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card.plan {
+    padding: 25px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card.plan h3 {
+    font-size: 1.3rem;
+  }
+
+  .card.plan h4 {
+    font-size: 1rem;
+  }
+
+  .plan ul li {
+    font-size: 0.95rem;
+  }
+
+  .card.plan .btn-primary {
+    padding: 10px 20px;
+  }
+
+  .grid-3 {
+    gap: 20px;
+  }
+}
+/* Membership Plans */
+#plans {
+  padding: 80px 20px;
+  background: #fff;
+}
+
+#plans h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #222;
+}
+
+#plans h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #c49a4d;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Plans Grid */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Plan Card */
+.plan-card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 154, 77, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(196, 154, 77, 0.25);
+  border-color: #c49a4d;
+}
+
+/* Headings */
+.plan-card h3,
+.plan-card h4 {
+  color: #c49a4d;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.plan-card h3 {
+  font-size: 1.6rem;
+}
+
+.plan-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Bullet Points */
+.plan-card ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 15px 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.plan-card ul li {
+  margin: 8px 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Buttons */
+.plan-card .btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c49a4d, #b38c44);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.plan-card .btn-primary:hover {
+  background: linear-gradient(135deg, #b38c44, #a07839);
+  transform: translateY(-2px);
+}
+
+/* Highlight Premium */
+.plans-grid .plan-card:nth-child(2) {
+  border: 2px solid #c49a4d;
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .plan-card {
+    padding: 25px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plan-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .plan-card h4 {
+    font-size: 1rem;
+  }
+
+  .plan-card ul li {
+    font-size: 0.95rem;
+  }
+
+  .plan-card .btn-primary {
+    padding: 10px 20px;
+  }
+
+  .plans-grid {
+    gap: 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="#hero" class="logo">
+      <img src="assets/img/al hamd2.png" alt="AL HAMD Matrimony Logo">
+    </a>
+
+    <nav id="menu">
+      <button id="nav-close" aria-label="Close Menu"><i class="fas fa-x"></i></button>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <!-- <li><a href="#plans">Plans</a></li> -->
+        <li><a href="contact.html">Contact</a></li>
+        <!-- Mobile "Register Now" -->
+        <li><a href="https://forms.gle/o87XAojTFEdaW6HfA" target="_blank" class="btn-register">Register Now</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Desktop "Register Now" -->
+      <!-- <a href="https://forms.gle/o87XAojTFEdaW6HfA" target="_blank" class="btn-register desktop-only">Register Now</a> -->
+      <button id="nav-toggle" aria-label="Open Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<!-- Services -->
+<section id="services" class="section bg-light">
+  <div class="container text-center">
+    <h2 class="highlight">Our Services</h2>
+
+    <div class="grid-3">
+      <!-- Service 1 -->
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Matchmaking Service</h3>
+        <p>Curated matches based on values, compatibility and family preferences.</p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card">
+        <i class="fas fa-star"></i>
+        <h3>Premium Listings</h3>
+        <p>Priority suggestions and highlighted profiles for faster outcomes.</p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card">
+        <i class="fas fa-comments"></i>
+        <h3>Counseling & Guidance</h3>
+        <p>Matrimonial counseling, etiquette and family facilitation.</p>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="card">
+        <i class="fas fa-ring"></i>
+        <h3>Wedding Consultation</h3>
+        <p>Seasonal and personalized wedding advisory services.</p>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="card">
+        <i class="fas fa-user-graduate"></i>
+        <h3>Pre-Marriage Counselling</h3>
+        <p>Professional guidance to build strong understanding before marriage. Free if required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Membership Plans -->
+<section id="plans" class="section">
+  <div class="container text-center">
+    <h2 class="highlight">Membership Plans</h2>
+    <div class="plans-grid">
+      
+      <!-- Standard Plan -->
+      <div class="plan-card">
+        <h3>Standard</h3>
+        <h4>Nikah Connect</h4>
+        <ul>
+          <li>Curated matches</li>
+          <li>Basic support</li>
+          <li>Privacy assured</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Standard%20Plan%20(Nikah%20Connect)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Standard
+        </a>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="plan-card">
+        <h3>Premium</h3>
+        <h4>Blessed Match</h4>
+        <ul>
+          <li>Priority matchmaking</li>
+          <li>Dedicated coordinator</li>
+          <li>Highlighted listing</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Premium%20Plan%20(Blessed%20Match)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Premium
+        </a>
+      </div>
+
+      <!-- Elite Plan -->
+      <div class="plan-card">
+        <h3>Elite</h3>
+        <h4>Barakah Elite</h4>
+        <ul>
+          <li>Bespoke concierge search</li>
+          <li>Hand-held meetings</li>
+          <li>Discreet introductions</li>
+        </ul>
+        <a 
+          href="https://wa.me/917760108555?text=Hello!%20I%20have%20a%20query%20about%20the%20Elite%20Plan%20(Barakah%20Elite)." 
+          target="_blank" 
+          class="btn-primary">
+          Ask About Elite
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    
+    <!-- About -->
+    <div class="footer-about">
+      <h3>AL HAMD Matrimony</h3>
+      <p>Helping Muslims find their ideal partners with dignity, trust, and professionalism. A faith-based, ethical, and community-focused matrimonial service.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+        <li><a href="aboutus.html"><i class="fas fa-angle-right"></i> About</a></li>
+        <li><a href="service.html"><i class="fas fa-angle-right"></i> Services</a></li>
+        <!-- <li><a href="#plans"><i class="fas fa-angle-right"></i> Plans</a></li> -->
+        <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact" id="contact">
+      <h3>Contact Us</h3>
+      <p><i class="fas fa-map-marker-alt"></i> #205, 2nd Floor, Business Park Building, Bejai, Mangalore</p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+917760108555">+91 77601 08555</a> | 
+        <a href="https://wa.me/917760108555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+917349128555">+91 73491 28555</a> | 
+        <a href="https://wa.me/917349128555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:alhamdmatrimony@gmail.com">alhamdmatrimony@gmail.com</a></p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/alhamdmatrimony" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/alhamd_matrimony" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 AL HAMD Matrimony. All Rights Reserved.</p>
+    <p class="designed-by">Designed & Developed by <a href="https://geekbudsdesigns.com" target="_blank">GeekbudsDesigns.com</a></p>
+  </div>
+</footer>
+
+
+
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/917760108555" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+<script>
+const navToggle = document.getElementById('nav-toggle');
+const navClose = document.getElementById('nav-close');
+const nav = document.querySelector('nav');
+
+/* Open menu on hamburger click */
+navToggle.addEventListener('click', () => {
+  nav.classList.add('active');
+});
+
+/* Close menu on X click */
+navClose.addEventListener('click', () => {
+  nav.classList.remove('active');
+});
+
+  // Handle form submission
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default form submission
+
+    // Get values from form
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    // Construct WhatsApp message
+    const whatsappMessage = `Hello! My name is ${name}. My email is ${email}. Message: ${message}`;
+
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+    // WhatsApp first number
+    const whatsappNumber = "917760108555";
+
+    // Open WhatsApp with prefilled message
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+  });
+
+// Select all elements with scroll animation
+const scrollElements = document.querySelectorAll('.scroll-animate, .scroll-left, .scroll-right, .scroll-fade, .scroll-stagger');
+
+const elementInView = (el, offset = 0) => {
+  const elementTop = el.getBoundingClientRect().top;
+  return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+};
+
+const displayScrollElement = (element) => {
+  element.classList.add('show');
+};
+
+const handleScrollAnimation = () => {
+  scrollElements.forEach(el => {
+    if(elementInView(el, 100)) displayScrollElement(el);
+  });
+};
+
+window.addEventListener('scroll', handleScrollAnimation);
+window.addEventListener('load', handleScrollAnimation);
+
+
+</script>
+</body>
+</html>
